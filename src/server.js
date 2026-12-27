@@ -22,6 +22,10 @@ app.get('/health', async (_req, res) => {
   }
 });
 
+app.use('/api/v1/auth', require('./routes/auth.routes'));
+app.use('/api/v1/departments', require('./routes/department.routes'));
+app.use('/api/v1/academic', require('./routes/academic.routes'));
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
